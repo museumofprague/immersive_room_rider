@@ -60,19 +60,19 @@ To solve uneven resolution:  `ffmpeg -i test.mp4 -vf "scale=6828:2160" -c:v hap 
 
 ## Audio
 We have 12.4 2D speaker layout but we are effectively using 12.1 (all 4 subwoofers are fed from single audio source). 
-Speaker positions are provided in normalized coordinates from -1 to +1 with a centroid at (0,0). 
-* [speaker_layout](https://github.com/museumofprague/immersive_room_rider/blob/main/speaker_preset/muzeum_prahy.json) 
+Speaker positions are provided in normalized coordinates from -1 to +1 with a centroid at (0,0) inside [speaker_layout](https://github.com/museumofprague/immersive_room_rider/blob/main/speaker_preset/muzeum_prahy.json)
+* [speaker_layout](https://github.com/museumofprague/immersive_room_rider/blob/main/speaker_preset/decoder_museum_of_prague_12_1.json) includes also AllRAD decoder maxrE matrix weights, 3rd order ambisonics (compatible with IEM Spatial Audio suite & my own Processing library), speakers position defined as angle from the centroid.
 
 ### Realtime Spatial Audio
 
-I have just released a pull request for my fork of processing sound that includes ASIO support for windows + completely new library that supports ambisonics in Processing as well and works together with standard processing sound library.
+I have released a pull request for my fork of processing sound library that includes ASIO support for windows + I have created completely new library that supports ambisonics in Processing as well and works together with modified processing sound library.
 
 * https://github.com/trackme518/ResonanceSpatialAudio
 * https://github.com/processing/processing-sound/pull/113
 
 Give it a star if you like it 🙂. 
 
-These two things together should enable pushing spatial audio directly from Processing to speakers without additional DAW. It even supports basic room reflections. It needs to be tested. 
+These two things together enable pushing spatial audio directly from Processing to speakers without additional DAW. Use library `ResonanceSpatialAudio` and see library example `SoundAsioSpeakers`.
 
 From DAW / FMOD / Unity - what you want is AIIRAD decoder (we recommend IEM Spatial Audio Suite VSTs plugins ) based on speaker layout and their channels and then push to ASIO sound card. More directions and guidelines are coming after more testing and templates will be released. 
 
