@@ -13,6 +13,11 @@ import TUIO.*;
 //right wall - fx flip horizontal + vertical, y offset 2520
 //floor - keep as is, set live source to Spout
 
+
+//Left wall: 4096 × 792 px (~41.1% of native projector resolution)
+//Floor: 4096 × 1295 px (regX=0, regY=792) (~60.0% of native projector resolution)
+// Full merged canvas2D texture: 4096 × 2880;
+
 final int MAX_SIDE = 4096;
 
 // source content sizes in projector pixels (width x height)

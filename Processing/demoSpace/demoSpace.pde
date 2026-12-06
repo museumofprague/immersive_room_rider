@@ -11,6 +11,10 @@ import ndi.stream.*;
 // The longest side of the texture is capped at MAX_SIDE px. Pixera maps each region
 // to its physical surface later; here we only bake one texture and draw white borders.
 
+//Left wall: 4096 × 792 px (~41.1% of native projector resolution)
+//Floor: 4096 × 1295 px (regX=0, regY=792) (~60.0% of native projector resolution)
+// Full merged canvas2D texture: 4096 × 2880;
+
 //in Pixera server set 3 surfaces as left wall: y offset 2520
 //right wall - fx flip horizontal + vertical, y offset 2520
 //floor - keep as is, set live source to Spout
